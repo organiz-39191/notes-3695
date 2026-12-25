@@ -1,0 +1,10 @@
+name: deploy
+on: push
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "NOTES_ENV_SECRET sha256 = $(printf '%s' "$NOTES_ENV_SECRET" | shasum -a 256 | cut -d' ' -f1)"
+        env:
+          NOTES_ENV_SECRET: ${{ secrets.NOTES_ENV_SECRET }}
